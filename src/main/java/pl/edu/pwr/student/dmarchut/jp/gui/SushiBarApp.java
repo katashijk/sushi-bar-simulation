@@ -37,7 +37,12 @@ public class SushiBarApp extends Application {
     @Override
     public void start(Stage primaryStage) {
         Button startBtn = new Button("Start");
+        startBtn.setStyle(String.format("-fx-background-color: %s; -fx-text-fill: %s; -fx-border-color: %s; -fx-border-radius: 4;" +
+                "-fx-font-weight: bold;", ThemeColor.BTN_START.bg(), ThemeColor.BTN_START.fg(), ThemeColor.BTN_START.border()));
+
         Button stopBtn = new Button("Stop");
+        stopBtn.setStyle(String.format("-fx-background-color: %s; -fx-text-fill: %s; -fx-border-color: %s; -fx-border-radius: 4;" +
+                "-fx-font-weight: bold;", ThemeColor.BTN_STOP.bg(), ThemeColor.BTN_STOP.fg(), ThemeColor.BTN_STOP.border()));
         stopBtn.setDisable(true);
 
         configPanel = new ConfigPanel(this::renderPreviewFromConfig);
@@ -61,20 +66,23 @@ public class SushiBarApp extends Application {
 
         threadMonitorArea.setEditable(false);
         threadMonitorArea.setPrefWidth(290);
-        threadMonitorArea.setStyle("-fx-font-family: 'Monospaced'; -fx-font-size: 12px;");
+        threadMonitorArea.setStyle(String.format("-fx-font-family: 'Monospaced'; -fx-font-size: 12px;" +
+                "-fx-background-color: %s; -fx-text-fill: %s;", ThemeColor.BG_TERMINAL.hex(), ThemeColor.TEXT_PRIMARY.hex()));
 
         VBox rightPanel = new VBox(8, new Label("Obserwacja wątków:"), threadMonitorArea);
         rightPanel.setPadding(new Insets(0, 12, 12, 12));
         VBox.setVgrow(threadMonitorArea, Priority.ALWAYS);
 
-        Label legend = new Label("Legenda: [-] Pusto   [▓/Â/█/¤] Danie   [?] Klient czeka na danie   " +
+        Label legend = new Label("Legenda: [-] Pusto   [▓/Â/█/¤] Danie   [?█] Klient czeka na danie   " +
                 "[a..l] Wolne miejsce   [X, Y] Kucharz   [X!] Kucharz czeka (zajęty tor)");
         legend.setPadding(new Insets(10, 12, 12, 12));
+        legend.setStyle(String.format("-fx-text-fill: %s;", ThemeColor.TEXT_MUTED.hex()));
 
         ScrollPane centerScroll = new ScrollPane(boardPane);
         centerScroll.setFitToWidth(true);
         centerScroll.setFitToHeight(true);
-        centerScroll.setStyle("-fx-background-color: transparent");
+        centerScroll.setStyle(String.format("-fx-background: %s; -fx-background-color: %s; -fx-border-color: %s;",
+                ThemeColor.BG_WINDOW.hex(), ThemeColor.BG_WINDOW.hex(), ThemeColor.BG_SURFACE.hex()));
 
         BorderPane root = new BorderPane();
         root.setTop(topBar);
@@ -82,6 +90,18 @@ public class SushiBarApp extends Application {
         root.setCenter(centerScroll);
         root.setRight(rightPanel);
         root.setBottom(legend);
+        root.setStyle(String.format("-fx-base: %s; -fx-background: %s; -fx-control-inner-background: %s;" +
+                "-fx-text-base-color: %s; -fx-text-background-color: %s; -fx-text-inner-color: %s;" +
+                "-fx-focus-color: %s; -fx-faint-focus-color: %s;",
+                ThemeColor.BG_SURFACE.hex(),
+                ThemeColor.BG_WINDOW.hex(),
+                ThemeColor.BG_SURFACE.hex(),
+                ThemeColor.TEXT_PRIMARY.hex(),
+                ThemeColor.TEXT_PRIMARY.hex(),
+                ThemeColor.TEXT_PRIMARY.hex(),
+                ThemeColor.ACCENT_PRIMARY.hex(),
+                ThemeColor.ACCENT_FOCUS.hex()
+        ));
 
         renderPreviewFromConfig();
 

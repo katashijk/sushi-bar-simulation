@@ -186,7 +186,7 @@ public class ConfigPanel extends VBox {
     /** Adds a bold section header row to the form grid */
     private int addSectionHeader(GridPane grid, int row, String text) {
         Label header = new Label(text);
-        header.setStyle("-fx-font-weight: bold; -fx-text-fill: #334155; -fx-padding: 6 0 2 0;");
+        header.setStyle(String.format("-fx-font-weight: bold; -fx-text-fill: %s; -fx-padding: 6 0 2 0;", ThemeColor.ACCENT_PRIMARY.hex()));
         grid.add(header, 0, row, 2, 1);
 
         return row + 1;

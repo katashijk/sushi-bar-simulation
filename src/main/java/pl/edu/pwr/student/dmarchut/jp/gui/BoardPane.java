@@ -25,8 +25,8 @@ public class BoardPane extends StackPane {
         grid.setHgap(3);
         grid.setVgap(3);
         getChildren().add(grid);
-        setStyle("-fx-padding: 16; -fx-background-color: #f8fafc; -fx-background-radius: 8;" +
-                "-fx-border-color: #cbd5e1; -fx-border-radius: 8;");
+        setStyle(String.format("-fx-padding: 16; -fx-background-color: %s; -fx-background-radius: 8;" +
+                "-fx-border-color: %s; -fx-border-radius: 8;", ThemeColor.BG_SURFACE.hex(), ThemeColor.BORDER_DEFAULT.hex()));
     }
 
     /** Clears and redraws the 2D board from the given simulation snapshot */
@@ -117,7 +117,8 @@ public class BoardPane extends StackPane {
 
     /** Creates a styled cell representing single belt slot */
     private Label createBeltCell(DishType dish) {
-        String text, bg;
+        String text;
+        ThemeColor color;
 
         if(dish == null) {
             text = "-";
@@ -126,40 +127,40 @@ public class BoardPane extends StackPane {
         }
 
         if(dish == null) {
-            bg = "#f1f5f9";
+             color = ThemeColor.BELT_EMPTY;
         } else {
-            bg = "#dbeafe";
+            color = ThemeColor.BELT_DISH;
         }
 
-        return baseCell(text, bg, "#1e3a8a", "#60a5fa");
+        return baseCell(text, color);
     }
 
     /** Creates a styled cell representing a customer seat and its current status */
     private Label createCustomerCell(CustomerView seat) {
-        String text, bgColor, textColor = "#0f172a";
+        String text;
+        ThemeColor color;
 
         switch (seat.status()) {
             case EMPTY -> {
                 text = String.valueOf(seat.seatLabel());
-                bgColor = "#e2e8f0";
-                textColor = "#64748b";
+                color = ThemeColor.CUSTOMER_EMPTY;
             }
             case WAITING -> {
                 String dish = String.valueOf(seat.currentDish().getSymbol());
                 text = "?" + dish;
-                bgColor = "#fef08a";
+                color = ThemeColor.CUSTOMER_WAITING;
             }
             case EATING -> {
                 text = String.valueOf(seat.currentDish().getSymbol());
-                bgColor = "#bbf7d0";
+                color = ThemeColor.CUSTOMER_EATING;
             }
             default -> {
                 text = "?";
-                bgColor = "#e2e8f0";
+                color = ThemeColor.CUSTOMER_EMPTY;
             }
         }
 
-        Label label = baseCell(text, bgColor, textColor, "#94a3b8");
+        Label label = baseCell(text, color);
 
         if(seat.status() != CustomerStatus.EMPTY && seat.currentDish() != null) {
             label.setTooltip(new Tooltip("Miejsce " + seat.seatLabel() + " | Cel: " + seat.currentDish().getSymbol()
@@ -171,24 +172,25 @@ public class BoardPane extends StackPane {
 
     /** Creates a styled cell representing a chef and its current status */
     private Label createChefCell(ChefView chef) {
-        String text, bg;
+        String text;
+        ThemeColor color;
 
         if(chef.status() == ChefStatus.PREPARING && chef.currentDish() != null) {
             text = String.valueOf(chef.currentDish().getSymbol());
-            bg = "#fed7aa";
+            color = ThemeColor.CHEF_PREPARING;
         } else if(chef.status() == ChefStatus.WAITING) {
             text = chef.chefLabel() + "!";
-            bg = "#fecaca";
+            color = ThemeColor.CHEF_WAITING;
         } else {
             text = chef.chefLabel();
-            bg = "#f3e8ff";
+            color = ThemeColor.CHEF_IDLE;
         }
 
-        return baseCell(text, bg, "#581c87", "#a855f7");
+        return baseCell(text, color);
     }
 
     /** Builds a fixed-size square label cell with consissten typography and colors */
-    private Label baseCell(String text, String bgColor, String textColor, String borderColor) {
+    private Label baseCell(String text, ThemeColor color) {
         Label label = new Label(text);
         label.setAlignment(Pos.CENTER);
         label.setMinSize(CELL_SIZE, CELL_SIZE);
@@ -196,7 +198,7 @@ public class BoardPane extends StackPane {
         label.setMaxSize(CELL_SIZE, CELL_SIZE);
         label.setStyle(String.format("-fx-font-family: 'Monospaced'; -fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: %s;" +
                 "-fx-background-color: %s; -fx-background-radius: 6;" +
-                "-fx-border-color: %s; -fx-border-radius: 6;", bgColor, textColor, borderColor));
+                "-fx-border-color: %s; -fx-border-radius: 6;", color.fg(), color.bg(), color.border()));
 
         return label;
     }
