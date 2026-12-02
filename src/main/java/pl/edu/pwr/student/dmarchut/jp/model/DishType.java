@@ -2,7 +2,7 @@ package pl.edu.pwr.student.dmarchut.jp.model;
 
 import java.util.concurrent.ThreadLocalRandom;
 
-/** Represents sushi variants (via ASCII or text) */
+/** Represents sushi variants (via ASCII) */
 public enum DishType {
     NIGIRI('▓'),
     ONIGIRI('Â'),

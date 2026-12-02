@@ -40,7 +40,7 @@ public class SushiBelt {
 
         List<Integer> validTargets = buildValidChefTargets(size);
         for(int i=0; i<config.chefCount(); i++) {
-            String label = String.valueOf((char) ('X' + (i % 26)));
+            String label = String.valueOf((char) ('A' + (i % 26)));
             int targetIndex = validTargets.get((i * validTargets.size()) / config.chefCount());
 
             chefs[i] = new ChefView(label, targetIndex, ChefStatus.IDLE, null);

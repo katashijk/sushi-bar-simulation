@@ -29,7 +29,7 @@ public class Creator implements Runnable {
         engineThread.start();
 
         for(int i=0; i<config.chefCount(); i++) {
-            String chefLabel = String.valueOf((char) ('X' + (i % 26)));
+            String chefLabel = String.valueOf((char) ('A' + (i % 26)));
             Thread chefThread = new Thread(new Chef(i, belt, config), "Chef-" + chefLabel);
 
             managedThreads.add(chefThread);

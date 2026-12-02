@@ -28,7 +28,7 @@ public class ConfigPanel extends VBox {
         this.onPreviewChange = onPreviewChange;
         SimulationConfig def = SimulationConfig.defaultConfig();
 
-        beltSizeSpinner = createSpinner(8, 64, def.beltSize(), 4);
+        beltSizeSpinner = createSpinner(8, 32, def.beltSize(), 4);
         engineDelaySpinner = createSpinner(100, 10000, def.engineDelay(), 50);
 
         int initialMaxChefs = calculateMaxChefs(def.beltSize());
